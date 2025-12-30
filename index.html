@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Planner</title>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD3NPL1M2E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WD3NPL1M2E');
+</script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #4f46e5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #4338ca;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #eef2ff;
+            padding: 10px;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+        }
+        .delete {
+            background: red;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body><header>
+    <h1>📚 Student Study Planner</h1>
+    <p>Plan your study. Achieve your goals.</p>
+</header><div class="container">
+    <h2>Add Study Task</h2>
+    <input type="text" id="subject" placeholder="Subject Name">
+    <input type="date" id="date">
+    <input type="time" id="time">
+    <button onclick="addTask()">Add Task</button><h2>Today's Study Plan</h2>
+<ul id="taskList"></ul>
+
+</div><footer>
+    © 2025 Student Study Planner | Built for learning
+</footer><script>
+    function addTask() {
+        const subject = document.getElementById('subject').value;
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+
+        if(subject === '' || date === '' || time === '') {
+            alert('Please fill all fields');
+            return;
+        }
+
+        const taskList = document.getElementById('taskList');
+        const li = document.createElement('li');
+        li.innerHTML = `${subject} - ${date} at ${time} <button class="delete" onclick="this.parentElement.remove()">Delete</button>`;
+        taskList.appendChild(li);
+
+        document.getElementById('subject').value = '';
+        document.getElementById('date').value = '';
+        document.getElementById('time').value = '';
+    }
+</script></body>
+</html>
